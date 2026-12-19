@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>全世界都在經歷一場奇幻的冒險-Jerry</title>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -10,7 +12,8 @@
 <link rel="preload" href="index.js" as="script" fetchpriority="high">
 <style>
 html,body { margin:0; overflow:hidden; background:#15273d }
-canvas { display:block; outline:none }
+body { position:fixed; inset:0 }
+canvas { display:block; outline:none; -webkit-touch-callout:none }
 #status { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; gap:5vh; background:#fff3d7 }
 #status img { width:min(27vw,28vh); animation:rock 1.3s ease-in-out alternate infinite }
 @keyframes rock { from { transform:rotate(-5deg) } to { transform:rotate(5deg) translateY(-6%) } }
@@ -28,6 +31,10 @@ progress::-webkit-progress-value { background:#198679; border-radius:20px }
 <button id="retry" hidden aria-label="重新載入" onclick="location.reload()">↻</button>
 </div>
 <script>
+// 保留觸控事件給 Godot，避免滑動遊戲時捲動嵌入頁面。
+document.addEventListener('touchmove', event => {
+  if (event.cancelable) event.preventDefault();
+}, {capture:true, passive:false});
 const overlay = document.getElementById('status');
 const bar = document.getElementById('status-progress');
 const retry = document.getElementById('retry');
