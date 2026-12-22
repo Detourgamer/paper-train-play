@@ -14,19 +14,20 @@
 html,body { margin:0; overflow:hidden; background:#15273d }
 body { position:fixed; inset:0 }
 canvas { display:block; outline:none; -webkit-touch-callout:none }
-#status { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; gap:5vh; background:#fff3d7 }
-#status img { width:min(27vw,28vh); animation:rock 1.3s ease-in-out alternate infinite }
-@keyframes rock { from { transform:rotate(-5deg) } to { transform:rotate(5deg) translateY(-6%) } }
-progress { width:min(58vw,350px); height:18px; accent-color:#198679 }
-progress::-webkit-progress-bar { background:#e7d6b6; border-radius:20px }
-progress::-webkit-progress-value { background:#198679; border-radius:20px }
+#status { position:fixed; inset:0; display:grid; place-items:center; background:#15273d }
+#status img { position:absolute; width:100%; height:100%; object-fit:contain }
+#status progress, #retry { position:relative; align-self:end; margin-bottom:4vh }
+progress { width:min(52vw,350px); height:16px; border:3px solid #fff3d7; border-radius:20px; overflow:hidden; appearance:none; -webkit-appearance:none; background:#493634; accent-color:#ffca45 }
+progress::-webkit-progress-bar { background:#493634 }
+progress::-webkit-progress-value { background:#ffca45; border-radius:20px }
+progress::-moz-progress-bar { background:#ffca45; border-radius:20px }
 #retry { border:0; border-radius:50%; padding:0; background:#d95438; color:white; font: bold 42px/70px sans-serif; width:70px }
 </style>
 </head>
 <body>
 <canvas id="canvas"></canvas>
 <div id="status">
-<img src="index.png" alt="">
+<img src="index.png?v=opening" fetchpriority="high" alt="">
 <progress id="status-progress" max="1"></progress>
 <button id="retry" hidden aria-label="重新載入" onclick="location.reload()">↻</button>
 </div>
@@ -56,7 +57,7 @@ window.addEventListener('unhandledrejection', event => failed(event.reason));
 <script src="index.js" onerror="failed('Engine download failed')"></script>
 <script>
 async function boot() {
-  const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5932188,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8263720,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
   config.persistentPaths = [];
   const pack = config.executable + '.pck';
   config.mainPack = pack + '?v=' + config.fileSizes[pack];
